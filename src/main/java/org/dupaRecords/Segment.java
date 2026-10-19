@@ -18,21 +18,6 @@ public class Segment implements Shape {
     }
 
     @Override
-    public void rotate(double angle) {
-
-    }
-
-    @Override
-    public void rotate(double angle, Point center) {
-
-    }
-
-    @Override
-    public void scale(double factorX, double factorY) {
-
-    }
-
-    @Override
     public BoundingBox getBoundingBox() {
         return new BoundingBox(Math.min(start.getX(), end.getX()),
                 Math.max(start.getX(), end.getX()),

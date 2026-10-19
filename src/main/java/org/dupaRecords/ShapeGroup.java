@@ -47,21 +47,6 @@ public class ShapeGroup implements Shape {
     }
 
     @Override
-    public void rotate(double angle) {
-
-    }
-
-    @Override
-    public void rotate(double angle, Point center) {
-
-    }
-
-    @Override
-    public void scale(double factorX, double factorY) {
-
-    }
-
-    @Override
     public BoundingBox getBoundingBox() {
         BoundingBox firstBox = shapes.getFirst().getBoundingBox();
         double minX = firstBox.getMinX();

@@ -29,11 +29,7 @@ public class BoundingBox {
         return maxY;
     }
 
-    public double getCenterX() {
-        return (minX + maxX) / 2.0;
-    }
-
-    public double getCenterY() {
-        return (minY + maxY) / 2.0;
+    public Point getCenter() {
+        return new Point((minX + maxX) / 2.0, (minY + maxY) / 2.0);
     }
 }

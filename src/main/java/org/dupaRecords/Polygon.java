@@ -37,21 +37,6 @@ public class Polygon implements Shape {
     }
 
     @Override
-    public void rotate(double angle) {
-
-    }
-
-    @Override
-    public void rotate(double angle, Point center) {
-
-    }
-
-    @Override
-    public void scale(double factorX, double factorY) {
-
-    }
-
-    @Override
     public BoundingBox getBoundingBox() {
         Point firstPoint = points.getFirst();
         double minX = firstPoint.getX();

@@ -39,12 +39,29 @@ public class Point implements Shape {
 
     @Override
     public void rotate(double angle, Point center) {
-        return;
+        double radians = Math.toRadians(angle);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+
+        double dx = this.x - center.getX();
+        double dy = this.y - center.getY();
+
+        this.x = center.getX() + (dx * cos - dy * sin);
+        this.y = center.getY() + (dx * sin + dy * cos);
     }
 
     @Override
     public void scale(double factorX, double factorY) {
         return;
+    }
+
+    @Override
+    public void scale(double factorX, double factorY, Point center) {
+        double dx = this.x - center.getX();
+        double dy = this.y - center.getY();
+
+        this.x = center.getX() + (dx * factorX);
+        this.y = center.getY() + (dy * factorY);
     }
 
     @Override
