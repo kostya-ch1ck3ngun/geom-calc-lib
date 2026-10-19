@@ -1,17 +1,49 @@
 package org.dupaRecords;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ShapeGroup implements Shape {
-    private List<Shape> shapes;
+    private final List<Shape> shapes;
 
     public ShapeGroup (List<Shape> shapes) {
-        this.shapes = List.copyOf(shapes);
+        Objects.requireNonNull(shapes, "Список не может быть null");
+
+        if (shapes.isEmpty()) {
+            throw new IllegalArgumentException("Группа фигур не может быть пустой");
+        }
+
+        this.shapes = new ArrayList<>(shapes);
+    }
+
+    public List<Shape> getShapes() {
+        return shapes;
+    }
+
+    public void addShape(Shape shape) {
+        shapes.add(shape);
+    }
+
+    public void removeShape(Shape shape) {
+        if (shapes.contains(shape)) {
+            if (shapes.size() > 1) {
+                shapes.remove(shape);
+            } else {
+                throw new IllegalStateException("Нельзя удалить последнюю фигуру");
+            }
+        } else {
+            throw new IllegalArgumentException("Такой фигуры нет в группе");
+        }
     }
 
     @Override
-    public void translate(double dx, double dy) {
-
+    public List<Point> getPoints() {
+        List<Point> points = new ArrayList<>();
+        for (Shape shape : shapes) {
+            points.addAll(shape.getPoints());
+        }
+        return points;
     }
 
     @Override
@@ -20,12 +52,41 @@ public class ShapeGroup implements Shape {
     }
 
     @Override
-    public void rotate(double angle, Point pivot) {
+    public void rotate(double angle, Point center) {
 
     }
 
     @Override
     public void scale(double factorX, double factorY) {
 
+    }
+
+    @Override
+    public BoundingBox getBoundingBox() {
+        BoundingBox firstBox = shapes.getFirst().getBoundingBox();
+        double minX = firstBox.getMinX();
+        double maxX = firstBox.getMaxX();
+        double minY = firstBox.getMinY();
+        double maxY = firstBox.getMaxY();
+
+        for (int i = 1; i < shapes.size(); i++) {
+            BoundingBox box = shapes.get(i).getBoundingBox();
+
+            minX = Math.min(box.getMinX(), minX);
+            maxX = Math.max(box.getMaxX(), maxX);
+            minY = Math.min(box.getMinY(), minY);
+            maxY = Math.max(box.getMaxY(), maxY);
+        }
+
+        return new BoundingBox(minX, maxX, minY, maxY);
+    }
+
+    @Override
+    public Shape copy() {
+        List<Shape> newShapes = new ArrayList<>();
+        for (Shape shape : shapes) {
+            newShapes.add(shape.copy());
+        }
+        return new ShapeGroup(newShapes);
     }
 }
