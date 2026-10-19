@@ -27,6 +27,11 @@ public class Point implements Shape {
     }
 
     @Override
+    public boolean contains(Point point) {
+        return false;
+    }
+
+    @Override
     public void translate(double dx, double dy) {
         x += dx;
         y += dy;

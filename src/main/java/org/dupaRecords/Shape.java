@@ -1,6 +1,9 @@
 package org.dupaRecords;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 
 public interface Shape {
     default double getX() {
@@ -11,10 +14,15 @@ public interface Shape {
     }
 
     List<Point> getPoints();
+    boolean contains(Point point);
 
     default void translate(double dx, double dy) {
+        Set<Point> processed = Collections.newSetFromMap(new IdentityHashMap<>());
+
         for (Point point : getPoints()) {
-            point.translate(dx, dy);
+            if (processed.add(point)) {
+                point.translate(dx, dy);
+            }
         }
     }
 
@@ -22,8 +30,12 @@ public interface Shape {
         rotate(angle, getBoundingBox().getCenter());
     }
     default void rotate(double angle, Point center) {
+        Set<Point> processed = Collections.newSetFromMap(new IdentityHashMap<>());
+
         for (Point point : getPoints()) {
-            point.rotate(angle, center);
+            if (processed.add(point)) {
+                point.rotate(angle, center);
+            }
         }
     }
 
@@ -31,8 +43,12 @@ public interface Shape {
         scale(factorX, factorY, getBoundingBox().getCenter());
     }
     default void scale(double factorX, double factorY, Point center) {
+        Set<Point> processed = Collections.newSetFromMap(new IdentityHashMap<>());
+
         for (Point point : getPoints()) {
-            point.scale(factorX, factorY, center);
+            if (processed.add(point)) {
+                point.scale(factorX, factorY, center);
+            }
         }
     }
 

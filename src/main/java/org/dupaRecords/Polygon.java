@@ -22,6 +22,11 @@ public class Polygon implements Shape {
         return points;
     }
 
+    @Override
+    public boolean contains(Point point) {
+        return false;
+    }
+
     public List<Segment> getSegments() {
         List<Segment> segments = new ArrayList<>();
         int size = points.size();

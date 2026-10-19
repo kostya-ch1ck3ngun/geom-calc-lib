@@ -47,6 +47,11 @@ public class ShapeGroup implements Shape {
     }
 
     @Override
+    public boolean contains(Point point) {
+        return false;
+    }
+
+    @Override
     public BoundingBox getBoundingBox() {
         BoundingBox firstBox = shapes.getFirst().getBoundingBox();
         double minX = firstBox.getMinX();

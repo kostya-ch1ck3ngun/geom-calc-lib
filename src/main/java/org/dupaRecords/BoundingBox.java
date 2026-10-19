@@ -32,4 +32,11 @@ public class BoundingBox {
     public Point getCenter() {
         return new Point((minX + maxX) / 2.0, (minY + maxY) / 2.0);
     }
+
+    public boolean intersects(BoundingBox other) {
+        return this.maxX >= other.minX &&
+                this.minX <= other.maxX &&
+                this.maxY >= other.minY &&
+                this.minY <= other.maxY;
+    }
 }

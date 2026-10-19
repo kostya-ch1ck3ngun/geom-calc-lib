@@ -18,6 +18,11 @@ public class Segment implements Shape {
     }
 
     @Override
+    public boolean contains(Point point) {
+        return false;
+    }
+
+    @Override
     public BoundingBox getBoundingBox() {
         return new BoundingBox(Math.min(start.getX(), end.getX()),
                 Math.max(start.getX(), end.getX()),
