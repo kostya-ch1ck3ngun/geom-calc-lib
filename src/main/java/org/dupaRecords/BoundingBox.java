@@ -34,9 +34,16 @@ public class BoundingBox {
     }
 
     public boolean intersects(BoundingBox other) {
-        return this.maxX >= other.minX &&
-                this.minX <= other.maxX &&
-                this.maxY >= other.minY &&
-                this.minY <= other.maxY;
+        return maxX >= other.minX &&
+                minX <= other.maxX &&
+                maxY >= other.minY &&
+                minY <= other.maxY;
+    }
+
+    public boolean contains(Point point) {
+        return maxX >= point.getX() &&
+                this.minX <= point.getX() &&
+                this.maxY >= point.getY() &&
+                this.minY <= point.getY();
     }
 }

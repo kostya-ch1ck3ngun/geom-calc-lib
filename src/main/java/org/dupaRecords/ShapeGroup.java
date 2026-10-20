@@ -48,6 +48,11 @@ public class ShapeGroup implements Shape {
 
     @Override
     public boolean contains(Point point) {
+        for (Shape shape : shapes) {
+            if (shape.contains(point)) {
+                return true;
+            }
+        }
         return false;
     }
 

@@ -24,7 +24,32 @@ public class Polygon implements Shape {
 
     @Override
     public boolean contains(Point point) {
-        return false;
+        if (!getBoundingBox().contains(point)) {
+            return false;
+        }
+
+        boolean isInside = false;
+        double px = point.getX();
+        double py = point.getY();
+        int size = points.size();
+
+        for (int i = 0; i < size; i++) {
+            Point current = points.get(i);
+            Point next = points.get((i + 1) % size);
+
+            double cx = current.getX();
+            double cy = current.getY();
+            double nx = next.getX();
+            double ny = next.getY();
+
+            if ((cy > py) != (ny > py)) {
+                if (px < ((nx - cx) * (py - cy) / (ny - cy) + cx)) {
+                    isInside = !isInside;
+                }
+            }
+        }
+
+        return isInside;
     }
 
     public List<Segment> getSegments() {

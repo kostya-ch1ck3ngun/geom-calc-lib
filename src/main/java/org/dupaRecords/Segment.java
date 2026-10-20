@@ -19,7 +19,7 @@ public class Segment implements Shape {
 
     @Override
     public boolean contains(Point point) {
-        return false;
+        return start.distance(point) + end.distance(point) == start.distance(end);
     }
 
     @Override

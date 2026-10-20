@@ -26,9 +26,13 @@ public class Point implements Shape {
         return List.of(this);
     }
 
+    public double distance (Point other) {
+        return Math.hypot(x - other.getX(), y - other.getY());
+    }
+
     @Override
     public boolean contains(Point point) {
-        return false;
+        return x == point.x && y == point.y;
     }
 
     @Override
