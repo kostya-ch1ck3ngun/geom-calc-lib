@@ -25,6 +25,22 @@ public class Polygon implements Shape {
         }
     }
 
+    public Point getPoint(int index) {
+        return points.get(index).copy();
+    }
+
+    public int getPointsCount() {
+        return points.size();
+    }
+
+    public double getPerimeter() {
+        double perimeter = 0;
+        for (Segment segment : getSegments()) {
+            perimeter += segment.getLength();
+        }
+        return perimeter;
+    }
+
     @Override
     public List<Point> getPoints() {
         List<Point> copiedPoints = new ArrayList<>();

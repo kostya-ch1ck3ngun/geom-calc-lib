@@ -12,6 +12,22 @@ public class Segment implements Shape {
         this.end = Objects.requireNonNull(end, "Конечная точка не может быть null").copy();
     }
 
+    public Point getStart() {
+        return start.copy();
+    }
+
+    public Point getEnd() {
+        return end.copy();
+    }
+
+    public double getLength() {
+        return start.distance(end);
+    }
+
+    public Point getMidpoint() {
+        return new Point((start.getX() + end.getX()) / 2.0, (start.getY() + end.getY()) / 2.0);
+    }
+
     @Override
     public List<Point> getPoints() {
         return List.of(start.copy(), end.copy());

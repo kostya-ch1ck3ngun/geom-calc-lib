@@ -1,6 +1,7 @@
 package org.dupaRecords;
 
 import java.util.List;
+import java.util.Objects;
 
 public class Point implements Shape {
     private double x;
@@ -9,6 +10,12 @@ public class Point implements Shape {
     public Point(double x, double y) {
         this.x = x;
         this.y = y;
+    }
+
+    public Point(Point other) {
+        Objects.requireNonNull(other, "Точка не может быть null");
+        this.x = other.x;
+        this.y = other.y;
     }
 
     @Override

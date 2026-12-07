@@ -37,6 +37,18 @@ public class BoundingBox {
         return new Point((minX + maxX) / 2.0, (minY + maxY) / 2.0);
     }
 
+    public double getWidth() {
+        return maxX - minX;
+    }
+
+    public double getHeight() {
+        return maxY - minY;
+    }
+
+    public double getArea() {
+        return getWidth() * getHeight();
+    }
+
     public boolean intersects(BoundingBox other) {
         if (other == null) return false;
         return maxX >= other.minX - Shape.EPSILON &&

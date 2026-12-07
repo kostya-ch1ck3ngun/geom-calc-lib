@@ -1,6 +1,7 @@
 package org.dupaRecords;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -24,6 +25,10 @@ public class ShapeGroup implements Shape {
         }
     }
 
+    public ShapeGroup(Shape... shapes) {
+        this(Arrays.asList(shapes));
+    }
+
     public List<Shape> getShapes() {
         List<Shape> copiedShapes = new ArrayList<>();
         for (Shape shape : shapes) {
@@ -38,6 +43,14 @@ public class ShapeGroup implements Shape {
             throw new IllegalArgumentException("Нельзя добавить группу саму в себя");
         }
         shapes.add(shape.copy());
+    }
+
+    public Shape getShape(int index) {
+        return shapes.get(index).copy();
+    }
+
+    public int getShapesCount() {
+        return shapes.size();
     }
 
     public void removeShape(int index) {
