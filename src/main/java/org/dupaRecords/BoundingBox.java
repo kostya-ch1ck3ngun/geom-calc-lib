@@ -7,6 +7,10 @@ public class BoundingBox {
     private final double maxY;
 
     public BoundingBox (double minX, double maxX, double minY, double maxY) {
+        if (minX > maxX || minY > maxY) {
+            throw new IllegalArgumentException("Минимальные координаты не могут быть больше максимальных");
+        }
+
         this.minX = minX;
         this.maxX = maxX;
         this.minY = minY;
@@ -34,16 +38,18 @@ public class BoundingBox {
     }
 
     public boolean intersects(BoundingBox other) {
-        return maxX >= other.minX &&
-                minX <= other.maxX &&
-                maxY >= other.minY &&
-                minY <= other.maxY;
+        if (other == null) return false;
+        return maxX >= other.minX - Shape.EPSILON &&
+                minX <= other.maxX + Shape.EPSILON &&
+                maxY >= other.minY - Shape.EPSILON &&
+                minY <= other.maxY + Shape.EPSILON;
     }
 
     public boolean contains(Point point) {
-        return maxX >= point.getX() &&
-                this.minX <= point.getX() &&
-                this.maxY >= point.getY() &&
-                this.minY <= point.getY();
+        if (point == null) return false;
+        return maxX >= point.getX() - Shape.EPSILON &&
+                minX <= point.getX() + Shape.EPSILON &&
+                maxY >= point.getY() - Shape.EPSILON &&
+                minY <= point.getY() + Shape.EPSILON;
     }
 }

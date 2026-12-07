@@ -1,11 +1,10 @@
 package org.dupaRecords;
 
-import java.util.Collections;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Set;
 
 public interface Shape {
+    double EPSILON = 1e-9;
+
     default double getX() {
         return getBoundingBox().getCenter().getX();
     }
@@ -17,41 +16,20 @@ public interface Shape {
     boolean contains(Point point);
     double getArea();
 
-    default void translate(double dx, double dy) {
-        Set<Point> processed = Collections.newSetFromMap(new IdentityHashMap<>());
-
-        for (Point point : getPoints()) {
-            if (processed.add(point)) {
-                point.translate(dx, dy);
-            }
-        }
-    }
+    void translate(double dx, double dy);
 
     default void rotate(double angle) {
         rotate(angle, getBoundingBox().getCenter());
     }
-    default void rotate(double angle, Point center) {
-        Set<Point> processed = Collections.newSetFromMap(new IdentityHashMap<>());
+    void rotate(double angle, Point center);
 
-        for (Point point : getPoints()) {
-            if (processed.add(point)) {
-                point.rotate(angle, center);
-            }
-        }
+    default void scale(double factor) {
+        scale(factor, factor);
     }
-
     default void scale(double factorX, double factorY) {
         scale(factorX, factorY, getBoundingBox().getCenter());
     }
-    default void scale(double factorX, double factorY, Point center) {
-        Set<Point> processed = Collections.newSetFromMap(new IdentityHashMap<>());
-
-        for (Point point : getPoints()) {
-            if (processed.add(point)) {
-                point.scale(factorX, factorY, center);
-            }
-        }
-    }
+    void scale(double factorX, double factorY, Point center);
 
     BoundingBox getBoundingBox();
     Shape copy();

@@ -14,18 +14,40 @@ public class Polygon implements Shape {
             throw new IllegalArgumentException("Полигон может содержать 3 и более вершин");
         }
 
-        this.points = List.copyOf(points);
+        List<Point> copiedPoints = new ArrayList<>();
+        for (Point point : points) {
+            copiedPoints.add(Objects.requireNonNull(point, "Точка не может быть null").copy());
+        }
+        this.points = List.copyOf(copiedPoints);
+
+        if (getArea() < EPSILON) {
+            throw new IllegalArgumentException("Точки полигона не должны лежать на одной прямой");
+        }
     }
 
     @Override
     public List<Point> getPoints() {
-        return points;
+        List<Point> copiedPoints = new ArrayList<>();
+        for (Point point : points) {
+            copiedPoints.add(point.copy());
+        }
+        return copiedPoints;
     }
 
     @Override
     public boolean contains(Point point) {
+        if (point == null) {
+            return false;
+        }
+
         if (!getBoundingBox().contains(point)) {
             return false;
+        }
+
+        for (Segment segment : getSegments()) {
+            if (segment.contains(point)) {
+                return true;
+            }
         }
 
         boolean isInside = false;
@@ -67,13 +89,34 @@ public class Polygon implements Shape {
         return Math.abs(total) / 2;
     }
 
+    @Override
+    public void translate(double dx, double dy) {
+        for (Point p : points) {
+            p.translate(dx, dy);
+        }
+    }
+
+    @Override
+    public void rotate(double angle, Point center) {
+        for (Point p : points) {
+            p.rotate(angle, center);
+        }
+    }
+
+    @Override
+    public void scale(double factorX, double factorY, Point center) {
+        for (Point p : points) {
+            p.scale(factorX, factorY, center);
+        }
+    }
+
     public List<Segment> getSegments() {
         List<Segment> segments = new ArrayList<>();
         int size = points.size();
 
         for (int i = 0; i < size; i++) {
-            Point current = points.get(i);
-            Point next = points.get((i + 1) % size);
+            Point current = points.get(i).copy();
+            Point next = points.get((i + 1) % size).copy();
 
             segments.add(new Segment(current, next));
         }
@@ -98,10 +141,10 @@ public class Polygon implements Shape {
     }
 
     @Override
-    public Shape copy() {
+    public Polygon copy() {
         List<Point> newPoints = new ArrayList<>();
         for (Point point : points) {
-            newPoints.add((Point) point.copy());
+            newPoints.add(point.copy());
         }
         return new Polygon(newPoints);
     }

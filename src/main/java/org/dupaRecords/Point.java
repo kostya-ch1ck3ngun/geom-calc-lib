@@ -6,33 +6,36 @@ public class Point implements Shape {
     private double x;
     private double y;
 
-    public Point (double x, double y) {
+    public Point(double x, double y) {
         this.x = x;
         this.y = y;
     }
 
     @Override
-    public double getX () {
+    public double getX() {
         return x;
     }
 
     @Override
-    public double getY () {
+    public double getY() {
         return y;
     }
 
     @Override
     public List<Point> getPoints() {
-        return List.of(this);
+        return List.of(this.copy());
     }
 
-    public double distance (Point other) {
+    public double distance(Point other) {
         return Math.hypot(x - other.getX(), y - other.getY());
     }
 
     @Override
     public boolean contains(Point point) {
-        return x == point.x && y == point.y;
+        if (point == null) {
+            return false;
+        }
+        return Math.abs(x - point.x) < EPSILON && Math.abs(y - point.y) < EPSILON;
     }
 
     @Override
@@ -84,7 +87,7 @@ public class Point implements Shape {
     }
 
     @Override
-    public Shape copy() {
+    public Point copy() {
         return new Point(x, y);
     }
 }

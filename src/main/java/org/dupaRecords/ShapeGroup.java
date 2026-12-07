@@ -14,27 +14,40 @@ public class ShapeGroup implements Shape {
             throw new IllegalArgumentException("Группа фигур не может быть пустой");
         }
 
-        this.shapes = new ArrayList<>(shapes);
+        this.shapes = new ArrayList<>();
+        for (Shape shape : shapes) {
+            Objects.requireNonNull(shape, "Фигура не может быть null");
+            if (shape == this) {
+                throw new IllegalArgumentException("Нельзя добавить группу саму в себя");
+            }
+            this.shapes.add(shape.copy());
+        }
     }
 
     public List<Shape> getShapes() {
-        return shapes;
+        List<Shape> copiedShapes = new ArrayList<>();
+        for (Shape shape : shapes) {
+            copiedShapes.add(shape.copy());
+        }
+        return copiedShapes;
     }
 
     public void addShape(Shape shape) {
-        shapes.add(shape);
+        Objects.requireNonNull(shape, "Фигура не может быть null");
+        if (shape == this) {
+            throw new IllegalArgumentException("Нельзя добавить группу саму в себя");
+        }
+        shapes.add(shape.copy());
     }
 
-    public void removeShape(Shape shape) {
-        if (shapes.contains(shape)) {
-            if (shapes.size() > 1) {
-                shapes.remove(shape);
-            } else {
-                throw new IllegalStateException("Нельзя удалить последнюю фигуру");
-            }
-        } else {
-            throw new IllegalArgumentException("Такой фигуры нет в группе");
+    public void removeShape(int index) {
+        if (index < 0 || index >= shapes.size()) {
+            throw new IndexOutOfBoundsException("Некорректный индекс фигуры: " + index);
         }
+        if (shapes.size() == 1) {
+            throw new IllegalStateException("Нельзя удалить последнюю фигуру");
+        }
+        shapes.remove(index);
     }
 
     @Override
@@ -48,6 +61,9 @@ public class ShapeGroup implements Shape {
 
     @Override
     public boolean contains(Point point) {
+        if (point == null) {
+            return false;
+        }
         for (Shape shape : shapes) {
             if (shape.contains(point)) {
                 return true;
@@ -58,11 +74,32 @@ public class ShapeGroup implements Shape {
 
     @Override
     public double getArea() {
-        double total = 0;
-        for (Shape s : shapes) {
-            total += s.getArea();
+        Shape shape = shapes.getFirst();
+        for (int i = 1; i < shapes.size(); i++) {
+            shape = GeometryCalculator.union(shape, shapes.get(i));
         }
-        return total;
+        return shape.getArea();
+    }
+
+    @Override
+    public void translate(double dx, double dy) {
+        for (Shape s : shapes) {
+            s.translate(dx, dy);
+        }
+    }
+
+    @Override
+    public void rotate(double angle, Point center) {
+        for (Shape s : shapes) {
+            s.rotate(angle, center);
+        }
+    }
+
+    @Override
+    public void scale(double factorX, double factorY, Point center) {
+        for (Shape s : shapes) {
+            s.scale(factorX, factorY, center);
+        }
     }
 
     @Override
@@ -86,7 +123,7 @@ public class ShapeGroup implements Shape {
     }
 
     @Override
-    public Shape copy() {
+    public ShapeGroup copy() {
         List<Shape> newShapes = new ArrayList<>();
         for (Shape shape : shapes) {
             newShapes.add(shape.copy());
