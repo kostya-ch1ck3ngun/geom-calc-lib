@@ -52,6 +52,21 @@ public class Polygon implements Shape {
         return isInside;
     }
 
+    @Override
+    public double getArea() {
+        double total = 0;
+        int n = points.size();
+
+        for (int i = 0; i < n; i++) {
+            Point current = points.get(i);
+            Point next = points.get((i + 1) % n);
+
+            total += current.getX() * next.getY() - next.getX() * current.getY();
+        }
+
+        return Math.abs(total) / 2;
+    }
+
     public List<Segment> getSegments() {
         List<Segment> segments = new ArrayList<>();
         int size = points.size();

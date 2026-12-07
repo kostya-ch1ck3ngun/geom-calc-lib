@@ -15,6 +15,7 @@ public interface Shape {
 
     List<Point> getPoints();
     boolean contains(Point point);
+    double getArea();
 
     default void translate(double dx, double dy) {
         Set<Point> processed = Collections.newSetFromMap(new IdentityHashMap<>());

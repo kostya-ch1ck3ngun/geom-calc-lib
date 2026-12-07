@@ -23,6 +23,11 @@ public class Segment implements Shape {
     }
 
     @Override
+    public double getArea() {
+        return 0;
+    }
+
+    @Override
     public BoundingBox getBoundingBox() {
         return new BoundingBox(Math.min(start.getX(), end.getX()),
                 Math.max(start.getX(), end.getX()),

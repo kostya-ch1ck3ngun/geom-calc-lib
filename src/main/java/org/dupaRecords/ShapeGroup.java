@@ -57,6 +57,15 @@ public class ShapeGroup implements Shape {
     }
 
     @Override
+    public double getArea() {
+        double total = 0;
+        for (Shape s : shapes) {
+            total += s.getArea();
+        }
+        return total;
+    }
+
+    @Override
     public BoundingBox getBoundingBox() {
         BoundingBox firstBox = shapes.getFirst().getBoundingBox();
         double minX = firstBox.getMinX();

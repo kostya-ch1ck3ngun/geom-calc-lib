@@ -36,6 +36,11 @@ public class Point implements Shape {
     }
 
     @Override
+    public double getArea() {
+        return 0;
+    }
+
+    @Override
     public void translate(double dx, double dy) {
         x += dx;
         y += dy;
