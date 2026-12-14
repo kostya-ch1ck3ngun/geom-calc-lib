@@ -3,7 +3,7 @@ package org.dupaRecords;
 import java.util.List;
 import java.util.Objects;
 
-public class Point implements Shape {
+public class Point implements Geometry {
     private double x;
     private double y;
 
@@ -28,13 +28,14 @@ public class Point implements Shape {
         return y;
     }
 
+    public double distance(Point other) {
+        Objects.requireNonNull(other, "Точка не может быть null");
+        return Math.hypot(x - other.getX(), y - other.getY());
+    }
+
     @Override
     public List<Point> getPoints() {
         return List.of(this.copy());
-    }
-
-    public double distance(Point other) {
-        return Math.hypot(x - other.getX(), y - other.getY());
     }
 
     @Override
@@ -43,11 +44,6 @@ public class Point implements Shape {
             return false;
         }
         return Math.abs(x - point.x) < EPSILON && Math.abs(y - point.y) < EPSILON;
-    }
-
-    @Override
-    public double getArea() {
-        return 0;
     }
 
     @Override
@@ -63,6 +59,7 @@ public class Point implements Shape {
 
     @Override
     public void rotate(double angle, Point center) {
+        Objects.requireNonNull(center, "Центр вращения не может быть null");
         double radians = Math.toRadians(angle);
         double cos = Math.cos(radians);
         double sin = Math.sin(radians);
@@ -76,11 +73,17 @@ public class Point implements Shape {
 
     @Override
     public void scale(double factorX, double factorY) {
-        return;
+        if (Math.abs(factorX) < EPSILON || Math.abs(factorY) < EPSILON) {
+            throw new IllegalArgumentException("Коэффициент масштабирования не может быть равен нулю");
+        }
     }
 
     @Override
     public void scale(double factorX, double factorY, Point center) {
+        Objects.requireNonNull(center, "Центр масштабирования не может быть null");
+        if (Math.abs(factorX) < EPSILON || Math.abs(factorY) < EPSILON) {
+            throw new IllegalArgumentException("Коэффициент масштабирования не может быть равен нулю");
+        }
         double dx = this.x - center.getX();
         double dy = this.y - center.getY();
 

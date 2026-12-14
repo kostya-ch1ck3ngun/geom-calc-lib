@@ -33,12 +33,18 @@ public class Polygon implements Shape {
         return points.size();
     }
 
-    public double getPerimeter() {
-        double perimeter = 0;
-        for (Segment segment : getSegments()) {
-            perimeter += segment.getLength();
+    public List<Segment> getSegments() {
+        List<Segment> segments = new ArrayList<>();
+        int size = points.size();
+
+        for (int i = 0; i < size; i++) {
+            Point current = points.get(i).copy();
+            Point next = points.get((i + 1) % size).copy();
+
+            segments.add(new Segment(current, next));
         }
-        return perimeter;
+
+        return segments;
     }
 
     @Override
@@ -91,6 +97,16 @@ public class Polygon implements Shape {
     }
 
     @Override
+    public double getPerimeter() {
+        double perimeter = 0;
+        int size = points.size();
+        for (int i = 0; i < size; i++) {
+            perimeter += points.get(i).distance(points.get((i + 1) % size));
+        }
+        return perimeter;
+    }
+
+    @Override
     public double getArea() {
         double total = 0;
         int n = points.size();
@@ -114,6 +130,7 @@ public class Polygon implements Shape {
 
     @Override
     public void rotate(double angle, Point center) {
+        Objects.requireNonNull(center, "Центр вращения не может быть null");
         for (Point p : points) {
             p.rotate(angle, center);
         }
@@ -121,23 +138,13 @@ public class Polygon implements Shape {
 
     @Override
     public void scale(double factorX, double factorY, Point center) {
+        Objects.requireNonNull(center, "Центр масштабирования не может быть null");
+        if (Math.abs(factorX) < EPSILON || Math.abs(factorY) < EPSILON) {
+            throw new IllegalArgumentException("Коэффициент масштабирования не может быть равен нулю");
+        }
         for (Point p : points) {
             p.scale(factorX, factorY, center);
         }
-    }
-
-    public List<Segment> getSegments() {
-        List<Segment> segments = new ArrayList<>();
-        int size = points.size();
-
-        for (int i = 0; i < size; i++) {
-            Point current = points.get(i).copy();
-            Point next = points.get((i + 1) % size).copy();
-
-            segments.add(new Segment(current, next));
-        }
-
-        return segments;
     }
 
     @Override
