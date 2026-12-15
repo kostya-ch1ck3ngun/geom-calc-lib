@@ -37,7 +37,43 @@ public class GeometryCalculator {
     }
 
     public static List<Geometry> intersection(Geometry a, Geometry b) {
-        throw new UnsupportedOperationException("intersection ещё не реализован");
+        Objects.requireNonNull(a, "Первый элемент не может быть null");
+        Objects.requireNonNull(b, "Второй элемент не может быть null");
+
+        if (!a.getBoundingBox().intersects(b.getBoundingBox())) {
+            return List.of();
+        }
+
+        int countA = a.getPoints().size();
+        int countB = b.getPoints().size();
+
+        if (countA > countB) {
+            return intersection(b, a);
+        }
+
+        if (countA == 1) {
+            Point p = a.getPoints().getFirst();
+            return b.contains(p) ? List.of(p.copy()) : List.of();
+        }
+        if (countA == 2 && countB == 2) {
+            return intersectSegments(toSegment(a), toSegment(b));
+        }
+        if (countA == 2) {
+            return intersectSegmentAndPolygon(toSegment(a), toPolygon(b));
+        }
+        return intersectPolygons(toPolygon(a), toPolygon(b));
+    }
+
+    private static List<Geometry> intersectSegments(Segment s1, Segment s2) {
+        throw new UnsupportedOperationException();
+    }
+
+    private static List<Geometry> intersectSegmentAndPolygon(Segment s, Polygon p) {
+        throw new UnsupportedOperationException();
+    }
+
+    private static List<Geometry> intersectPolygons(Polygon p1, Polygon p2) {
+        throw new UnsupportedOperationException();
     }
 
 
@@ -71,7 +107,42 @@ public class GeometryCalculator {
     }
 
     public static List<Geometry> union(Geometry a, Geometry b) {
-        throw new UnsupportedOperationException("union ещё не реализован");
+        Objects.requireNonNull(a, "Первый элемент не может быть null");
+        Objects.requireNonNull(b, "Второй элемент не может быть null");
+
+        if (intersection(a, b).isEmpty()) {
+            return List.of(a.copy(), b.copy());
+        }
+
+        int countA = a.getPoints().size();
+        int countB = b.getPoints().size();
+
+        if (countA > countB) {
+            return union(b, a);
+        }
+
+        if (countA == 1) {
+            return List.of(b.copy());
+        }
+        if (countA == 2 && countB == 2) {
+            return unionSegments(toSegment(a), toSegment(b));
+        }
+        if (countA == 2) {
+            return unionSegmentAndPolygon(toSegment(a), toPolygon(b));
+        }
+        return unionPolygons(toPolygon(a), toPolygon(b));
+    }
+
+    private static List<Geometry> unionSegments(Segment s1, Segment s2) {
+        throw new UnsupportedOperationException();
+    }
+
+    private static List<Geometry> unionSegmentAndPolygon(Segment s, Polygon p) {
+        throw new UnsupportedOperationException();
+    }
+
+    private static List<Geometry> unionPolygons(Polygon p1, Polygon p2) {
+        throw new UnsupportedOperationException();
     }
 
     private static List<Geometry> unionAll(List<Geometry> elements) {
@@ -154,6 +225,48 @@ public class GeometryCalculator {
     }
 
     public static List<Geometry> difference(Geometry a, Geometry b) {
-        throw new UnsupportedOperationException("difference ещё не реализован");
+        Objects.requireNonNull(a, "Первый элемент не может быть null");
+        Objects.requireNonNull(b, "Второй элемент не может быть null");
+
+        if (!a.getBoundingBox().intersects(b.getBoundingBox())) {
+            return List.of(a.copy());
+        }
+
+        int countA = a.getPoints().size();
+        int countB = b.getPoints().size();
+
+        if (countA == 1) {
+            return b.contains(a.getPoints().getFirst()) ? List.of() : List.of(a.copy());
+        }
+        if (countA == 2) {
+            if (countB == 1) return List.of(a.copy());
+            if (countB == 2) return diffSegments(toSegment(a), toSegment(b));
+            return diffSegmentAndPolygon(toSegment(a), toPolygon(b));
+        }
+        if (countB < 3) {
+            return List.of(a.copy());
+        }
+        return diffPolygons(toPolygon(a), toPolygon(b));
+    }
+
+    private static List<Geometry> diffSegments(Segment s1, Segment s2) {
+        throw new UnsupportedOperationException();
+    }
+
+    private static List<Geometry> diffSegmentAndPolygon(Segment s, Polygon p) {
+        throw new UnsupportedOperationException();
+    }
+
+    private static List<Geometry> diffPolygons(Polygon p1, Polygon p2) {
+        throw new UnsupportedOperationException();
+    }
+
+    private static Segment toSegment(Geometry g) {
+        List<Point> pts = g.getPoints();
+        return new Segment(pts.get(0), pts.get(1));
+    }
+
+    private static Polygon toPolygon(Geometry g) {
+        return new Polygon(g.getPoints());
     }
 }
